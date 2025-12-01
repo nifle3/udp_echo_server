@@ -1,0 +1,21 @@
+version: '3'
+
+vars:
+  OUTPUT_FOLDER: ./bin
+  APP_NAME: echo_udo
+  OUTPUT_PATH: '{{.OUTPUT_FOLDER}}/{{.APP_NAME}}'
+
+tasks:
+  build:
+    sources:
+      - ./**/*.go
+    generates:
+      - '{{.OUTPUT_PATH}}'
+    cmds:
+      - go build -o {{.OUTPUT_PATH}} .
+  run:
+    deps: [build]
+    cmds:
+      - '{{.OUTPUT_PATH}}'
+    silents: true
+
